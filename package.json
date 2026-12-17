@@ -1,0 +1,5 @@
+{
+ "name":"hepoteca_facil_app","private":true,"version":"0.3.0",
+ "engines":{"node":">=22.13.0"},
+ "scripts":{"start":"node server.cjs","build":"node scripts/build.cjs","check":"node scripts/trace.cjs","test":"node scripts/run.cjs"}
+}

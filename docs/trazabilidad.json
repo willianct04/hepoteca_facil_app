@@ -1,0 +1,119 @@
+[
+  {
+    "requisito": "RF-01",
+    "historia": "HU-01",
+    "titulo": "Registro y actualización de datos del titular",
+    "criterios": [
+      "CA-01.01",
+      "CA-01.02",
+      "CA-01.03",
+      "CA-01.04",
+      "CA-01.05",
+      "CA-01.06",
+      "CA-01.07",
+      "CA-01.08",
+      "CA-01.09",
+      "CA-01.10",
+      "CA-01.11",
+      "CA-01.12",
+      "CA-01.13",
+      "CA-01.14",
+      "CA-01.15",
+      "CA-01.16"
+    ]
+  },
+  {
+    "requisito": "RF-02",
+    "historia": "HU-02",
+    "titulo": "Preevaluación por flujo regular o de campaña",
+    "criterios": [
+      "CA-02.01",
+      "CA-02.02",
+      "CA-02.03",
+      "CA-02.04",
+      "CA-02.05",
+      "CA-02.06",
+      "CA-02.07",
+      "CA-02.08",
+      "CA-02.09",
+      "CA-02.10",
+      "CA-02.11",
+      "CA-02.12",
+      "CA-02.13",
+      "CA-02.14",
+      "CA-02.15",
+      "CA-02.16"
+    ]
+  },
+  {
+    "requisito": "RF-03",
+    "historia": "HU-03",
+    "titulo": "Vigencia de la preevaluación",
+    "criterios": [
+      "CA-03.01",
+      "CA-03.02",
+      "CA-03.03",
+      "CA-03.04",
+      "CA-03.05",
+      "CA-03.06",
+      "CA-03.07",
+      "CA-03.08",
+      "CA-03.09",
+      "CA-03.10",
+      "CA-03.11",
+      "CA-03.12",
+      "CA-03.13",
+      "CA-03.14",
+      "CA-03.15"
+    ]
+  },
+  {
+    "requisito": "RF-04",
+    "historia": "HU-04",
+    "titulo": "Reevaluación por cambios en los datos del titular",
+    "criterios": [
+      "CA-04.01",
+      "CA-04.02",
+      "CA-04.03",
+      "CA-04.04",
+      "CA-04.05",
+      "CA-04.06",
+      "CA-04.07",
+      "CA-04.08",
+      "CA-04.09",
+      "CA-04.10",
+      "CA-04.11",
+      "CA-04.12",
+      "CA-04.13",
+      "CA-04.14",
+      "CA-04.15",
+      "CA-04.16",
+      "CA-04.17"
+    ]
+  },
+  {
+    "requisito": "RF-05",
+    "historia": "HU-05",
+    "titulo": "Vigencia de la campaña comercial",
+    "criterios": [
+      "CA-05.01",
+      "CA-05.02",
+      "CA-05.03",
+      "CA-05.04",
+      "CA-05.05",
+      "CA-05.06",
+      "CA-05.07",
+      "CA-05.08",
+      "CA-05.09",
+      "CA-05.10",
+      "CA-05.11",
+      "CA-05.12",
+      "CA-05.13",
+      "CA-05.14",
+      "CA-05.15",
+      "CA-05.16",
+      "CA-05.17",
+      "CA-05.18"
+    ]
+  }
+]
