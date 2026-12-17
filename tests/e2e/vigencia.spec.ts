@@ -1,5 +1,8 @@
 import {test,expect} from '../fixtures/piloto';
-test('TC-091 Suspensión nativa al vencer la evaluación',async({api,page,resultado},info)=>{
+import {ciclo} from '../fixtures/ciclo';
+import {ResultadoPage} from '../pages/resultado.page';
+ciclo('TC-091 Suspensión nativa al vencer la evaluación',async({api,nativa:page},info)=>{
+  const resultado=new ResultadoPage(page);
   await api.preparar();
   await api.config({time:'2026-12-31T15:59:59-05:00'});
   await page.goto(api.url);
@@ -25,7 +28,7 @@ test('TC-091 Suspensión nativa al vencer la evaluación',async({api,page,result
   await cdp.send('Emulation.setFocusEmulationEnabled',{enabled:false});
   const otra=await page.context().newPage();
   await otra.bringToFront();
-  console.log('Visibilidad previa',await page.evaluate(()=>document.visibilityState));
+  await expect.poll(()=>page.evaluate(()=>document.visibilityState)).toBe('hidden');
   await cambiar('frozen');
   const inicio=Date.now();
   try {
@@ -45,6 +48,7 @@ test('TC-091 Suspensión nativa al vencer la evaluación',async({api,page,result
   const prueba={eventos,estados,duracion,habilitado,respuestas};
   console.log('EVIDENCIA-091',JSON.stringify(prueba));
   await info.attach('ciclo.json',{body:JSON.stringify(prueba),contentType:'application/json'});
+  await info.attach('después',{body:await page.screenshot(),contentType:'image/png'});
   expect(estados).toEqual(['freeze','resume']);
   expect(duracion).toBeGreaterThanOrEqual(2000);
   expect(respuestas).toContainEqual({time:Date.parse('2026-12-31T16:00:01-05:00'),rule:9,passed:false});
