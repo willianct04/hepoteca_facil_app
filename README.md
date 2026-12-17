@@ -9,6 +9,7 @@ Clona el proyecto y abre la carpeta raíz en VS Code.
 ```sh
 git clone https://github.com/willianct04/hepoteca_facil_app.git
 cd hepoteca_facil_app
+git switch qa/cierre-v1.5
 npm start
 ```
 
@@ -51,3 +52,28 @@ El reloj empieza detenido el 10/12/2026 a las 10:00 de Lima. El tiempo de espera
 La interfaz está en `public/app.js`, las reglas en `public/domain.js` y el servidor en `server.cjs`. El servidor acepta POST JSON a `/api/<acción>` con `sid` de sesión y `p` de parámetros. Las acciones principales son find, save, select, evaluate, next, check, regular, resume, list y sync. La simulación procesa las respuestas pendientes en la siguiente interacción o sondeo según su tiempo programado.
 
 El índice de requisitos, historias y criterios está en `docs/trazabilidad.json`. Las pruebas de desarrollo no representan una certificación de los 82 criterios ni una ejecución de la matriz de la fase 5.
+
+## Cierre v1.5 · Automatización con Playwright y TypeScript
+
+La rama `qa/cierre-v1.5` contiene el piloto v1.4 y la suite de pruebas del cierre académico. La matriz de 151 casos clasifica la capa principal recomendada. Playwright verifica 15 flujos web y 6 escenarios de API incluidos en esa matriz.
+
+- [Matriz de selección de automatización](docs/Matriz-DMC-v1.5.csv)
+- [Arquitectura, criterios y diagrama de clases](docs/Diseno-POM-v1.5.md)
+- [Ejecución verificada en GitHub Actions](https://github.com/willianct04/hepoteca_facil_app/actions/runs/50054090128)
+
+Desde la raíz del repositorio, usar Node.js 22.13 o superior. Las pruebas crean servidores independientes sin usar los registros de la sesión de desarrollo.
+
+```sh
+npm ci
+npx playwright install chromium
+npm run typecheck
+npm test
+npm run check
+npm run test:api
+npm run test:web
+npx playwright show-report
+```
+
+En Linux sin escritorio, usar `npx playwright install --with-deps chromium` y `xvfb-run -a npx playwright test --headed` para ejecutar la suite completa. TC-091 requiere un navegador gráfico con una segunda pestaña. Puede repetirse con `npm run test:91` desde el escritorio. El perfil temporal no reutiliza sesiones personales.
+
+Los Page Objects agrupan acciones de titular, producto y resultado. Las aserciones están en los archivos spec.ts. Las pruebas generan capturas, informe HTML y resultados JSON. El flujo de GitHub Actions conserva sus artefactos durante 14 días. El paquete académico mantiene una copia de la ejecución verificada.

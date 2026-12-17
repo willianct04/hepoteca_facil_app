@@ -1,0 +1,152 @@
+﻿Orden,ID,Flujo,HU,Caso,RBT,Riesgo,Impacto,Frecuencia,Estabilidad,Viabilidad,Puntos,Capa,Motivo,Playwright
+1,TC-002,Identidad y alta,HU-01,Consultar DNI «01234567»,P2,15,5,4,5,5,94,Dominio,Regla determinista con datos o reloj controlado,Control Node
+2,TC-004,Identidad y alta,HU-01,Consultar DNI « 01234567 »,P2,15,5,4,5,5,94,Dominio,Regla determinista con datos o reloj controlado,Control Node
+3,TC-045,Datos y edición,HU-01,Ocultar al titular anterior durante otra búsqueda,P1,20,5,5,4,4,93,API,"Contrato, persistencia o sesión",Control Node
+4,TC-145,Alternativas y verificación,HU-05,Recibir favorable cuando la promoción acaba de vencer,P1,20,4,5,5,5,93,Dominio,Regla determinista con datos o reloj controlado,Control Node
+5,TC-057,Errores y recuperación,HU-02,Tratar error de motor · Estado INDETERMINADO,P1,16,4,5,5,5,93,Dominio,Regla determinista con datos o reloj controlado,Control Node
+6,TC-059,Errores y recuperación,HU-02,Tratar error de motor · Califica sin emisión,P1,16,4,5,5,5,93,Dominio,Regla determinista con datos o reloj controlado,Control Node
+7,TC-062,Errores y recuperación,HU-02,"Controlar respuesta a los 10,000 s",P1,16,4,5,5,5,93,Dominio,Regla determinista con datos o reloj controlado,Control Node
+8,TC-063,Errores y recuperación,HU-02,"Controlar respuesta a los 10,001 s",P1,16,4,5,5,5,93,Dominio,Regla determinista con datos o reloj controlado,Control Node
+9,TC-073,Vigencia crediticia,HU-03,Controlar 720 h · 31/12/2026 16:00:00,P1,16,4,5,5,5,93,Dominio,Regla determinista con datos o reloj controlado,API
+10,TC-074,Vigencia crediticia,HU-03,Controlar 720 h · 31/12/2026 16:00:01,P1,16,4,5,5,5,93,Dominio,Regla determinista con datos o reloj controlado,API
+11,TC-076,Vigencia crediticia,HU-03,Controlar 720 h · 30/03/2028 08:30:00,P1,16,4,5,5,5,93,Dominio,Regla determinista con datos o reloj controlado,Control Node
+12,TC-077,Vigencia crediticia,HU-03,Controlar 720 h · 30/03/2028 08:30:01,P1,16,4,5,5,5,93,Dominio,Regla determinista con datos o reloj controlado,Control Node
+13,TC-080,Vigencia crediticia,HU-03,Controlar fin crediticio en campaña · 13:00:00,P1,16,4,5,5,5,93,Dominio,Regla determinista con datos o reloj controlado,Control Node
+14,TC-081,Vigencia crediticia,HU-03,Controlar fin crediticio en campaña · 13:00:01,P1,16,4,5,5,5,93,Dominio,Regla determinista con datos o reloj controlado,Control Node
+15,TC-082,Vigencia crediticia,HU-03,Rechazar fin crediticio · ausente,P1,16,4,5,5,5,93,Dominio,Regla determinista con datos o reloj controlado,Control Node
+16,TC-083,Vigencia crediticia,HU-03,Rechazar fin crediticio · 2026-12-20T16:00:00 sin zona,P1,16,4,5,5,5,93,Dominio,Regla determinista con datos o reloj controlado,Control Node
+17,TC-084,Vigencia crediticia,HU-03,Rechazar fin crediticio · 2026-12-01T16:00:00-05:00,P1,16,4,5,5,5,93,Dominio,Regla determinista con datos o reloj controlado,Control Node
+18,TC-085,Vigencia crediticia,HU-03,Rechazar fin crediticio · 2026-11-30T16:00:00-05:00,P1,16,4,5,5,5,93,Dominio,Regla determinista con datos o reloj controlado,Control Node
+19,TC-086,Vigencia crediticia,HU-03,Rechazar fin crediticio · 2026-02-30T16:00:00-05:00,P1,16,4,5,5,5,93,Dominio,Regla determinista con datos o reloj controlado,Control Node
+20,TC-087,Vigencia crediticia,HU-03,Detectar inconsistencia temporal · Emisión futura,P1,16,4,5,5,5,93,Dominio,Regla determinista con datos o reloj controlado,Control Node
+21,TC-088,Vigencia crediticia,HU-03,Detectar inconsistencia temporal · Emisión sin zona,P1,16,4,5,5,5,93,Dominio,Regla determinista con datos o reloj controlado,Control Node
+22,TC-089,Vigencia crediticia,HU-03,Detectar inconsistencia temporal · Emisión,P1,16,4,5,5,5,93,Dominio,Regla determinista con datos o reloj controlado,Control Node
+23,TC-092,Vigencia crediticia,HU-03,Mostrar juntos vencimiento e invalidación,P1,16,4,5,5,5,93,Dominio,Regla determinista con datos o reloj controlado,Control Node
+24,TC-095,Reevaluación y concurrencia,HU-04,Invalidar por cambio de situación laboral,P1,16,4,5,5,5,93,Dominio,Regla determinista con datos o reloj controlado,Control Node
+25,TC-096,Reevaluación y concurrencia,HU-04,Invalidar por cambio de domicilio,P1,16,4,5,5,5,93,Dominio,Regla determinista con datos o reloj controlado,Control Node
+26,TC-097,Reevaluación y concurrencia,HU-04,Invalidar por cambio de teléfono e ingresos,P1,16,4,5,5,5,93,Dominio,Regla determinista con datos o reloj controlado,Control Node
+27,TC-126,Cierre de campaña,HU-05,Aplicar fin comercial · 16/12/2026 00:00:00,P1,16,4,5,5,5,93,Dominio,Regla determinista con datos o reloj controlado,Control Node
+28,TC-127,Cierre de campaña,HU-05,"Aplicar fin comercial · 16/12/2026 00:00:00,001",P1,16,4,5,5,5,93,Dominio,Regla determinista con datos o reloj controlado,Control Node
+29,TC-131,Cierre de campaña,HU-05,Resolver ambas vencidas · crédito antes de la oferta,P1,16,4,5,5,5,93,Dominio,Regla determinista con datos o reloj controlado,Control Node
+30,TC-132,Cierre de campaña,HU-05,Resolver ambas vencidas · crédito al mismo tiempo,P1,16,4,5,5,5,93,Dominio,Regla determinista con datos o reloj controlado,Control Node
+31,TC-133,Cierre de campaña,HU-05,Resolver ambas vencidas · crédito después de la oferta,P1,16,4,5,5,5,93,Dominio,Regla determinista con datos o reloj controlado,Control Node
+32,TC-116,Reevaluación y concurrencia,HU-04,Aislar respuesta al cambiar a DNI 87654321,P1,25,5,5,4,3,90,API,"Contrato, persistencia o sesión",Control Node
+33,TC-049,Producto y calificación,HU-02,Evaluar CH-BT por campaña C15,P1,20,5,5,4,3,90,Web,Interacción y estado visible,UI
+34,TC-051,Producto y calificación,HU-02,Evaluar CDH por campaña C15,P1,20,5,5,4,3,90,Web,Interacción y estado visible,UI
+35,TC-053,Producto y calificación,HU-02,Evaluar PPGH por campaña C15,P1,20,5,5,4,3,90,Web,Interacción y estado visible,UI
+36,TC-106,Reevaluación y concurrencia,HU-04,Cambiar el ingreso durante la consulta,P1,20,4,5,5,3,87,Dominio,Regla determinista con datos o reloj controlado,Control Node
+37,TC-107,Reevaluación y concurrencia,HU-04,Descartar la respuesta antigua · Califica,P1,20,4,5,5,3,87,Dominio,Regla determinista con datos o reloj controlado,Control Node
+38,TC-108,Reevaluación y concurrencia,HU-04,Descartar la respuesta antigua · HTTP 500,P1,20,4,5,5,3,87,Dominio,Regla determinista con datos o reloj controlado,Control Node
+39,TC-112,Reevaluación y concurrencia,HU-04,Reintentar B tras pérdida de red en A,P1,20,4,5,5,3,87,Dominio,Regla determinista con datos o reloj controlado,Control Node
+40,TC-123,Reevaluación y concurrencia,HU-04,"Aplicar tiempo límite tras cambiar teléfono · 10,000 s",P1,20,4,5,5,3,87,Dominio,Regla determinista con datos o reloj controlado,Control Node
+41,TC-124,Reevaluación y concurrencia,HU-04,"Aplicar tiempo límite tras cambiar teléfono · 10,001 s",P1,20,4,5,5,3,87,Dominio,Regla determinista con datos o reloj controlado,Control Node
+42,TC-109,Reevaluación y concurrencia,HU-04,Cerrar intento por éxito,P1,16,4,5,5,3,87,Dominio,Regla determinista con datos o reloj controlado,Control Node
+43,TC-110,Reevaluación y concurrencia,HU-04,Cerrar intento por fallo,P1,16,4,5,5,3,87,Dominio,Regla determinista con datos o reloj controlado,Control Node
+44,TC-111,Reevaluación y concurrencia,HU-04,Cerrar intento por tiempo agotado,P1,16,4,5,5,3,87,Dominio,Regla determinista con datos o reloj controlado,Control Node
+45,TC-120,Reevaluación y concurrencia,HU-04,No renovar una evaluación vencida al cambiar teléfono,P1,16,4,5,5,3,87,Dominio,Regla determinista con datos o reloj controlado,Control Node
+46,TC-010,Identidad y alta,HU-01,Registrar titular y abrir Preevaluación,P2,15,5,4,4,4,87,API,"Contrato, persistencia o sesión",Control Node
+47,TC-047,Datos y edición,HU-01,Impedir la edición del DNI guardado,P2,15,5,4,4,4,87,API,"Contrato, persistencia o sesión",Control Node
+48,TC-012,Datos y edición,HU-01,"Validar ingreso · -0,01",P2,12,4,4,5,5,87,Dominio,Regla determinista con datos o reloj controlado,Control Node
+49,TC-017,Datos y edición,HU-01,"Validar ingreso · 100000000,00",P2,12,4,4,5,5,87,Dominio,Regla determinista con datos o reloj controlado,Control Node
+50,TC-018,Datos y edición,HU-01,"Validar ingreso · 5000,001",P2,12,4,4,5,5,87,Dominio,Regla determinista con datos o reloj controlado,Control Node
+51,TC-020,Datos y edición,HU-01,Validar ingreso · 5 000,P2,12,4,4,5,5,87,Dominio,Regla determinista con datos o reloj controlado,Control Node
+52,TC-021,Datos y edición,HU-01,Validar ingreso · +5000,P2,12,4,4,5,5,87,Dominio,Regla determinista con datos o reloj controlado,Control Node
+53,TC-022,Datos y edición,HU-01,Validar ingreso · 000000001,P2,12,4,4,5,5,87,Dominio,Regla determinista con datos o reloj controlado,Control Node
+54,TC-023,Datos y edición,HU-01,Validar ingreso · vacío,P2,12,4,4,5,5,87,Dominio,Regla determinista con datos o reloj controlado,Control Node
+55,TC-034,Datos y edición,HU-01,Validar domicilio · vacío,P2,12,4,4,5,5,87,Dominio,Regla determinista con datos o reloj controlado,Control Node
+56,TC-035,Datos y edición,HU-01,Validar domicilio · ---,P2,12,4,4,5,5,87,Dominio,Regla determinista con datos o reloj controlado,Control Node
+57,TC-040,Datos y edición,HU-01,Validar situación laboral · Estudiante,P2,12,4,4,5,5,87,Dominio,Regla determinista con datos o reloj controlado,Control Node
+58,TC-041,Datos y edición,HU-01,Validar situación laboral · sin selección,P2,12,4,4,5,5,87,Dominio,Regla determinista con datos o reloj controlado,Control Node
+59,TC-056,Errores y recuperación,HU-02,Tratar error de motor · HTTP 500,P2,12,4,4,5,5,87,Dominio,Regla determinista con datos o reloj controlado,Control Node
+60,TC-060,Errores y recuperación,HU-02,Tratar error de motor · Respuesta vacía,P2,12,4,4,5,5,87,Dominio,Regla determinista con datos o reloj controlado,Control Node
+61,TC-011,Identidad y alta,HU-01,Evitar el alta duplicada entre sesiones,P1,20,4,5,4,4,86,API,"Contrato, persistencia o sesión",Control Node
+62,TC-090,Vigencia crediticia,HU-03,Evitar la recuperación de un favorable obsoleto,P1,20,4,5,4,4,86,API,"Contrato, persistencia o sesión",Control Node
+63,TC-134,Cierre de campaña,HU-05,Vencer la oferta con el resultado abierto,P1,20,4,5,4,4,86,API,"Contrato, persistencia o sesión",Control Node
+64,TC-146,Alternativas y verificación,HU-05,Interrumpir la verificación comercial durante el intento,P1,20,4,5,4,4,86,API,"Contrato, persistencia o sesión",Control Node
+65,TC-008,Identidad y alta,HU-01,Recuperar búsqueda tras HTTP 503,P1,16,4,5,4,4,86,API,"Contrato, persistencia o sesión",Control Node
+66,TC-009,Identidad y alta,HU-01,"Recuperar búsqueda tras Sin respuesta durante 10,000 s",P1,16,4,5,4,4,86,API,"Contrato, persistencia o sesión",Control Node
+67,TC-042,Datos y edición,HU-01,Distinguir guardar de continuar al cambiar de domicilio,P1,16,4,5,4,4,86,API,"Contrato, persistencia o sesión",Control Node
+68,TC-055,Producto y calificación,HU-02,Reutilizar la respuesta «No califica»,P1,16,4,5,4,4,86,API,"Contrato, persistencia o sesión",Control Node
+69,TC-064,Errores y recuperación,HU-02,Evitar doble envío de Evaluar,P1,16,4,5,4,4,86,API,"Contrato, persistencia o sesión",Control Node
+70,TC-065,Errores y recuperación,HU-02,Evitar doble envío de Reintentar,P1,16,4,5,4,4,86,API,"Contrato, persistencia o sesión",Control Node
+71,TC-066,Errores y recuperación,HU-02,Impedir la oferta regular por defecto,P1,16,4,5,4,4,86,API,"Contrato, persistencia o sesión",Control Node
+72,TC-070,Errores y recuperación,HU-03,Separar CH-BT de CDH,P1,16,4,5,4,4,86,API,"Contrato, persistencia o sesión",Control Node
+73,TC-071,Errores y recuperación,HU-03,Separar CH-BT de PPGH,P1,16,4,5,4,4,86,API,"Contrato, persistencia o sesión",Control Node
+74,TC-103,Reevaluación y concurrencia,HU-04,Restaurar el importe tras dos guardados,P1,16,4,5,4,4,86,API,"Contrato, persistencia o sesión",Control Node
+75,TC-104,Reevaluación y concurrencia,HU-04,Completar reevaluación con el ingreso actualizado,P1,16,4,5,4,4,86,API,"Contrato, persistencia o sesión",Control Node
+76,TC-105,Reevaluación y concurrencia,HU-04,Mantener invalidación al fallar reevaluación,P1,16,4,5,4,4,86,API,"Contrato, persistencia o sesión",Control Node
+77,TC-129,Cierre de campaña,HU-05,Aplicar cierre con zona a las 18:00:00,P1,16,4,5,4,4,86,API,"Contrato, persistencia o sesión",API
+78,TC-130,Cierre de campaña,HU-05,Aplicar cierre con zona a las 18:00:01,P1,16,4,5,4,4,86,API,"Contrato, persistencia o sesión",API
+79,TC-136,Alternativas y verificación,HU-05,No heredar el favorable en la alternativa regular,P1,16,4,5,4,4,86,API,"Contrato, persistencia o sesión",Control Node
+80,TC-137,Alternativas y verificación,HU-05,Bloquear oferta no verificable · HTTP 503,P1,16,4,5,4,4,86,API,"Contrato, persistencia o sesión",Control Node
+81,TC-138,Alternativas y verificación,HU-05,Bloquear oferta no verificable · sin respuesta por 10 s,P1,16,4,5,4,4,86,API,"Contrato, persistencia o sesión",Control Node
+82,TC-139,Alternativas y verificación,HU-05,Bloquear oferta no verificable · oferta sin identificador,P1,16,4,5,4,4,86,API,"Contrato, persistencia o sesión",Control Node
+83,TC-140,Alternativas y verificación,HU-05,Bloquear oferta no verificable · C15 sin fin comercial,P1,16,4,5,4,4,86,API,"Contrato, persistencia o sesión",Control Node
+84,TC-141,Alternativas y verificación,HU-05,Bloquear oferta no verificable · C15 con fin 2026-12-15T16:00 sin zona,P1,16,4,5,4,4,86,API,"Contrato, persistencia o sesión",Control Node
+85,TC-143,Alternativas y verificación,HU-05,Reintentar consulta comercial el 16/12/2026,P1,16,4,5,4,4,86,API,"Contrato, persistencia o sesión",Control Node
+86,TC-144,Alternativas y verificación,HU-05,Sustituir campaña sin heredar calificación,P1,16,4,5,4,4,86,API,"Contrato, persistencia o sesión",Control Node
+87,TC-147,Alternativas y verificación,HU-05,Resolver campaña vencida sin evaluación,P1,16,4,5,4,4,86,API,"Contrato, persistencia o sesión",Control Node
+88,TC-148,Alternativas y verificación,HU-05,Dar prioridad al cierre comercial ante cambios,P1,16,4,5,4,4,86,API,"Contrato, persistencia o sesión",Control Node
+89,TC-149,Alternativas y verificación,HU-05,Mantener el rechazo al recuperar la campaña,P1,16,4,5,4,4,86,API,"Contrato, persistencia o sesión",Control Node
+90,TC-150,Alternativas y verificación,HU-05,Retomar y avanzar con oferta y crédito vigentes,P1,16,4,5,4,4,86,API,"Contrato, persistencia o sesión",Control Node
+91,TC-048,Producto y calificación,HU-02,Evaluar CH-BT por regular,P2,15,5,4,4,3,84,Web,Interacción y estado visible,UI
+92,TC-050,Producto y calificación,HU-02,Evaluar CDH por regular,P2,15,5,4,4,3,84,Web,Interacción y estado visible,UI
+93,TC-052,Producto y calificación,HU-02,Evaluar PPGH por regular,P2,15,5,4,4,3,84,Web,Interacción y estado visible,UI
+94,TC-115,Reevaluación y concurrencia,HU-04,Invalidar todos los productos del mismo titular,P1,20,4,5,4,3,83,API,"Contrato, persistencia o sesión",Control Node
+95,TC-117,Reevaluación y concurrencia,HU-04,Aislar respuesta al cambiar a producto CDH,P1,20,4,5,4,3,83,API,"Contrato, persistencia o sesión",Control Node
+96,TC-118,Reevaluación y concurrencia,HU-04,Aislar respuesta al cambiar a solicitud S02,P1,20,4,5,4,3,83,API,"Contrato, persistencia o sesión",Control Node
+97,TC-119,Reevaluación y concurrencia,HU-04,Aislar respuesta al cambiar a oferta C15,P1,20,4,5,4,3,83,API,"Contrato, persistencia o sesión",Control Node
+98,TC-068,Errores y recuperación,HU-02,Recuperar el servicio de calificación,P1,16,4,5,4,3,83,Web,Interacción y estado visible,UI
+99,TC-094,Reevaluación y concurrencia,HU-04,Invalidar por cambio de ingreso,P1,16,4,5,4,3,83,Web,Interacción y estado visible,UI
+100,TC-135,Alternativas y verificación,HU-05,Solicitar y validar la alternativa regular,P1,16,4,5,4,3,83,Web,Interacción y estado visible,UI
+101,TC-091,Vigencia crediticia,HU-03,Revalidar al volver de una pestaña suspendida,P1,16,4,5,4,2,80,Web,Interacción y estado visible,UI
+102,TC-061,Errores y recuperación,HU-02,"Controlar respuesta a los 9,999 s",P2,12,3,4,5,5,80,Dominio,Regla determinista con datos o reloj controlado,Control Node
+103,TC-069,Errores y recuperación,HU-03,Ofrecer evaluación inicial de CH-BT,P2,12,4,4,4,4,80,API,"Contrato, persistencia o sesión",Control Node
+104,TC-072,Vigencia crediticia,HU-03,Controlar 720 h · 31/12/2026 15:59:59,P2,12,3,4,5,5,80,Dominio,Regla determinista con datos o reloj controlado,API
+105,TC-075,Vigencia crediticia,HU-03,Controlar 720 h · 30/03/2028 08:29:59,P2,12,3,4,5,5,80,Dominio,Regla determinista con datos o reloj controlado,Control Node
+106,TC-079,Vigencia crediticia,HU-03,Controlar fin crediticio en campaña · 12:59:59,P2,12,3,4,5,5,80,Dominio,Regla determinista con datos o reloj controlado,Control Node
+107,TC-125,Cierre de campaña,HU-05,"Aplicar fin comercial · 15/12/2026 23:59:59,999",P2,12,3,4,5,5,80,Dominio,Regla determinista con datos o reloj controlado,Control Node
+108,TC-113,Reevaluación y concurrencia,HU-04,Conservar intento tras cambiar teléfono a 900000002,P2,12,3,4,5,3,74,Dominio,Regla determinista con datos o reloj controlado,Control Node
+109,TC-114,Reevaluación y concurrencia,HU-04,Conservar intento tras cambiar nombre a Ana Mariela O’Connor,P2,12,3,4,5,3,74,Dominio,Regla determinista con datos o reloj controlado,Control Node
+110,TC-122,Reevaluación y concurrencia,HU-04,"Aplicar tiempo límite tras cambiar teléfono · 9,999 s",P2,12,3,4,5,3,74,Dominio,Regla determinista con datos o reloj controlado,Control Node
+111,TC-001,Identidad y alta,HU-01,Consultar DNI «1234567»,P3,9,3,3,5,5,74,Dominio,Regla determinista con datos o reloj controlado,Control Node
+112,TC-003,Identidad y alta,HU-01,Consultar DNI «001234567»,P3,9,3,3,5,5,74,Dominio,Regla determinista con datos o reloj controlado,Control Node
+113,TC-005,Identidad y alta,HU-01,Consultar DNI «01 234567»,P3,9,3,3,5,5,74,Dominio,Regla determinista con datos o reloj controlado,Control Node
+114,TC-006,Identidad y alta,HU-01,Consultar DNI «01234A67»,P3,9,3,3,5,5,74,Dominio,Regla determinista con datos o reloj controlado,Control Node
+115,TC-007,Identidad y alta,HU-01,Consultar DNI «vacío»,P3,9,3,3,5,5,74,Dominio,Regla determinista con datos o reloj controlado,Control Node
+116,TC-013,Datos y edición,HU-01,Validar ingreso · 0,P3,9,3,3,5,5,74,Dominio,Regla determinista con datos o reloj controlado,Control Node
+117,TC-014,Datos y edición,HU-01,"Validar ingreso · 0,01",P3,9,3,3,5,5,74,Dominio,Regla determinista con datos o reloj controlado,Control Node
+118,TC-015,Datos y edición,HU-01,"Validar ingreso · 99999999,98",P3,9,3,3,5,5,74,Dominio,Regla determinista con datos o reloj controlado,Control Node
+119,TC-016,Datos y edición,HU-01,"Validar ingreso · 99999999,99",P3,9,3,3,5,5,74,Dominio,Regla determinista con datos o reloj controlado,Control Node
+120,TC-019,Datos y edición,HU-01,Validar ingreso · 5000.0,P3,9,3,3,5,5,74,Dominio,Regla determinista con datos o reloj controlado,Control Node
+121,TC-029,Datos y edición,HU-01,Validar nombre · Ana-María D’Ávila,P3,9,3,3,5,5,74,Dominio,Regla determinista con datos o reloj controlado,Control Node
+122,TC-030,Datos y edición,HU-01,Validar nombre · tres espacios,P3,9,3,3,5,5,74,Dominio,Regla determinista con datos o reloj controlado,Control Node
+123,TC-031,Datos y edición,HU-01,Validar nombre · Ana2,P3,9,3,3,5,5,74,Dominio,Regla determinista con datos o reloj controlado,Control Node
+124,TC-032,Datos y edición,HU-01,Validar nombre · Ana + salto de línea + Díaz,P3,9,3,3,5,5,74,Dominio,Regla determinista con datos o reloj controlado,Control Node
+125,TC-033,Datos y edición,HU-01,"Validar domicilio · Calle Ñ 12, int. 2",P3,9,3,3,5,5,74,Dominio,Regla determinista con datos o reloj controlado,Control Node
+126,TC-058,Errores y recuperación,HU-02,Tratar error de motor · No califica sin motivo,P3,9,3,3,5,5,74,Dominio,Regla determinista con datos o reloj controlado,Control Node
+127,TC-078,Vigencia crediticia,HU-03,Recuperar un rechazo que ya venció,P3,9,3,3,5,5,74,Dominio,Regla determinista con datos o reloj controlado,Control Node
+128,TC-099,Reevaluación y concurrencia,HU-04,Conservar evaluación por edición de nombre,P3,9,3,3,5,5,74,Dominio,Regla determinista con datos o reloj controlado,Control Node
+129,TC-100,Reevaluación y concurrencia,HU-04,Conservar evaluación por edición de ingreso,P3,9,3,3,5,5,74,Dominio,Regla determinista con datos o reloj controlado,Control Node
+130,TC-101,Reevaluación y concurrencia,HU-04,Conservar evaluación por edición de domicilio,P3,9,3,3,5,5,74,Dominio,Regla determinista con datos o reloj controlado,Control Node
+131,TC-102,Reevaluación y concurrencia,HU-04,Conservar evaluación por edición de nombre en Unicode,P3,9,3,3,5,5,74,Dominio,Regla determinista con datos o reloj controlado,Control Node
+132,TC-036,Datos y edición,HU-01,Validar situación laboral · Dependiente,P3,6,3,3,5,5,74,Dominio,Regla determinista con datos o reloj controlado,Control Node
+133,TC-037,Datos y edición,HU-01,Validar situación laboral · Independiente,P3,6,3,3,5,5,74,Dominio,Regla determinista con datos o reloj controlado,Control Node
+134,TC-038,Datos y edición,HU-01,Validar situación laboral · Pensionista,P3,6,3,3,5,5,74,Dominio,Regla determinista con datos o reloj controlado,Control Node
+135,TC-039,Datos y edición,HU-01,Validar situación laboral · Sin empleo,P3,6,3,3,5,5,74,Dominio,Regla determinista con datos o reloj controlado,Control Node
+136,TC-128,Cierre de campaña,HU-05,Aplicar cierre con zona a las 17:59:59,P2,12,3,4,4,4,73,API,"Contrato, persistencia o sesión",API
+137,TC-142,Alternativas y verificación,HU-05,Reintentar consulta comercial el 14/12/2026,P2,12,3,4,4,4,73,API,"Contrato, persistencia o sesión",Control Node
+138,TC-151,Alternativas y verificación,HU-05,Conservar la promoción con el crédito de campaña después de 720 horas,P2,12,3,4,4,4,73,API,"Contrato, persistencia o sesión",Control Node
+139,TC-093,Vigencia crediticia,HU-03,Retomar una evaluación regular a mitad de plazo,P2,12,3,4,4,3,70,Web,Interacción y estado visible,UI
+140,TC-121,Reevaluación y concurrencia,HU-04,Cambiar teléfono e importe equivalente en un guardado,P3,9,3,3,5,3,68,Dominio,Regla determinista con datos o reloj controlado,Control Node
+141,TC-054,Producto y calificación,HU-02,Reutilizar la respuesta «Califica»,P3,9,3,3,4,4,67,API,"Contrato, persistencia o sesión",Control Node
+142,TC-067,Errores y recuperación,HU-02,Solicitar elección de producto,P3,6,3,3,4,4,67,API,"Contrato, persistencia o sesión",Control Node
+143,TC-043,Datos y edición,HU-01,Resolver edición sin guardar · Descartar,P3,9,3,3,4,3,64,Web,Interacción y estado visible,UI
+144,TC-044,Datos y edición,HU-01,Resolver edición sin guardar · Seguir editando,P3,9,3,3,4,3,64,Web,Interacción y estado visible,UI
+145,TC-046,Datos y edición,HU-01,Corregir varios errores sin perder el borrador,P3,9,3,3,4,3,64,Web,Interacción y estado visible,UI
+146,TC-098,Reevaluación y concurrencia,HU-04,Conservar evaluación por edición de teléfono,P3,9,3,3,4,3,64,Web,Interacción y estado visible,UI
+147,TC-024,Datos y edición,HU-01,Validar teléfono · vacío,P4,4,2,2,5,5,61,Dominio,Regla determinista con datos o reloj controlado,Control Node
+148,TC-025,Datos y edición,HU-01,Validar teléfono · 90000000,P4,4,2,2,5,5,61,Dominio,Regla determinista con datos o reloj controlado,Control Node
+149,TC-026,Datos y edición,HU-01,Validar teléfono · 900000001,P4,4,2,2,5,5,61,Dominio,Regla determinista con datos o reloj controlado,Control Node
+150,TC-027,Datos y edición,HU-01,Validar teléfono · 9000000011,P4,4,2,2,5,5,61,Dominio,Regla determinista con datos o reloj controlado,Control Node
+151,TC-028,Datos y edición,HU-01,Validar teléfono · 900 000001,P4,4,2,2,5,5,61,Dominio,Regla determinista con datos o reloj controlado,Control Node
