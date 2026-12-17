@@ -11,7 +11,7 @@ rows.forEach(({requisito,historia,criterios},index)=>{
  console.log(requisito+' → '+historia+' · '+criterios.length+' criterios');
 });
 require('./build.cjs');
-const html=read('.tmp/HipotecaFacil-App-v1.3.html');
+const html=read('.tmp/HipotecaFacil-App-v1.4.html');
 assert(!html.includes('script src=')&&!html.includes('stylesheet'));
 new vm.Script(html.split('<script>')[1].split('</script>')[0]);
 console.log('Sintaxis de la edición portátil correcta.');

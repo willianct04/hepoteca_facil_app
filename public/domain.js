@@ -39,11 +39,12 @@ const HF = (() => {
     return Date.parse(v);
   }
   const cutoff = v=>dayOK(v)?Date.parse(v+'T00:00:00-05:00')+DAY:instant(v);
+  const commercialEnd=(cfg,flow)=>cfg[flow+'At']?instant(cfg[flow+'At']):cutoff(cfg[flow]);
   const iso = t=>new Date(t).toISOString();
   const local = t=>new Date(t-18000000).toISOString().slice(0,-1);
   const defaults = () => ({
     client:'ok',offer:'ok',motor:'yes',clientMs:250,offerMs:250,motorMs:750,
-    flow:'auto',C15:'2026-12-15',C22:'2026-12-22',expiry:'2026-12-20T16:00:00-05:00',
+    flow:'auto',C15At:'',C22At:'',C15:'2026-12-15',C22:'2026-12-22',expiry:'2026-12-20T16:00:00-05:00',
     issued:'',regularEnd:'',duplicate:false
   });
   function seed(t=Date.now()){
@@ -63,7 +64,7 @@ const HF = (() => {
   }
   function checkOffer(d,s,t){
     if(!s.verified||s.offerFail)return false;
-    return !inPromo(s)||now(d,t)<cutoff(d.cfg[s.flow]);
+    return !inPromo(s)||now(d,t)<commercialEnd(d.cfg,s.flow);
   }
   function outcome(d,s,t){
     const c=d.people[s.dni],k=key(s),r=d.results[k],at=now(d,t);
@@ -118,21 +119,38 @@ const HF = (() => {
   }
   function finishOffer(d,s,t){
     let j=s.offerTask;delete s.offerTask;
-    let k=key(s),flow=j.flow;
+    const payload={id:j.flow,fin:d.cfg[j.flow],instante:d.cfg[j.flow+'At']};
+    if(j.mode==='missingId')delete payload.id;
+    const k=key(s),flow=payload.id;
     s.verified=false;
-    if(j.timeout||j.mode!=='ok'||!flow||(flow!=='Regular'&&!Number.isFinite(cutoff(d.cfg[flow])))){
+    if(j.timeout||!flow||j.mode!=='ok'||(flow!=='Regular'&&!Number.isFinite(commercialEnd(d.cfg,flow)))){
       drop(d,k,t,'Oferta sin confirmar');
       s.offerFail='No se pudo verificar la oferta. '+(j.timeout?'Se agotaron los 10 segundos.':j.mode==='503'?'Servicio no disponible (503).':'Respuesta incompleta o fecha inválida.');
-      log(d,t,'Error de oferta',j.id+' · '+s.offerFail);return;
+      log(d,t,'Error de oferta',j.id+' · '+s.offerFail,{payload});return;
     }
     if(flow!==s.flow)drop(d,k,t,'Otra oferta');
     s.flow=flow;s.checked=now(d,t);s.verified=true;s.offerFail='';
-    log(d,t,'Oferta confirmada',j.id+' · '+flow,{fin:d.cfg[flow]});
+    log(d,t,'Oferta confirmada',j.id+' · '+flow,payload);
     if(!checkOffer(d,s,t))drop(d,key(s),t,'Campaña vencida');
     else if(s.newRegular&&flow==='Regular'){s.newRegular=false;issue(d,s,t,true)}
     else if(j.then==='next'&&j.context===key(s)&&outcome(d,s,t).rule===11)s.passed=true;
     else if(j.then==='evaluate'&&j.context===key(s))issue(d,s,t);
     else if(j.then==='manual'&&flow==='Regular')issue(d,s,t,true);
+  }
+  function motorResponse(job,time){
+    const {mode,cfg}=job;
+    if(job.timeout)return {status:null,body:null};
+    if(mode==='500'||mode==='503')return {status:Number(mode),body:null};
+    if(mode==='empty')return {status:200,body:null};
+    const body={issued:cfg.issued||iso(time)};
+    if(mode==='no'||mode==='missingReason'){
+      body.yes=false;
+      if(mode==='no')body.reason='M01 · Ingreso insuficiente según el motor simulado.';
+    }else if(mode==='yes'||mode==='missingIssued'){
+      body.yes=true;
+      if(mode==='missingIssued')delete body.issued;
+    }
+    return {status:200,body};
   }
   function finishMotor(d,k,j,t){
     const s=d.sessions[j.owner],c=d.people[j.data.dni],n=now(d,t);
@@ -142,18 +160,19 @@ const HF = (() => {
     }
     delete d.active[k];
     const cfg=j.cfg;
-    const start=instant(cfg.issued||iso(n));
+    const response=motorResponse(j,n),body=response.body;
+    const start=instant(body?.issued);
     let end=inPromo(s)?instant(cfg.expiry):start+30*DAY;
     let error='';
     if(j.timeout)error='El motor no respondió en 10 segundos.';
-    else if(j.mode==='500')error='El motor no está disponible (500).';
-    else if(!['yes','no'].includes(j.mode))error='El motor envió una respuesta incompleta o desconocida.';
+    else if(response.status!==200)error='El motor no está disponible ('+response.status+').';
+    else if(typeof body?.yes!=='boolean'||(!body.yes&&!body.reason?.trim()))error='El motor envió una respuesta incompleta o desconocida.';
     else if(!Number.isFinite(start)||start>n||!Number.isFinite(end)||end<=start||
       (!inPromo(s)&&cfg.regularEnd&&instant(cfg.regularEnd)!==end))error='El motor devolvió fechas ausentes o incoherentes.';
-    if(error){d.errors[k]=error;log(d,t,'Fallo técnico',j.id+' · '+error)}
+    if(error){d.errors[k]=error;log(d,t,'Fallo técnico',j.id+' · '+error,response)}
     else{
       const r={manual:!!s.manual,id:j.id,key:k,dni:s.dni,request:s.request,product:s.product,flow:s.flow,version:c.version,data:j.data,
-        yes:j.mode==='yes',reason:j.mode==='no'?'M01 · Ingreso insuficiente según el motor simulado.':'',start,end};
+        yes:body.yes,reason:body.reason||'',start,end};
       d.results[k]=r;delete d.errors[k];d.history.unshift(r);
       log(d,t,'Respuesta',j.id+' · '+(r.yes?'Califica':'No califica'),{key:k,version:c.version,emision:iso(start),fin:iso(end)});
     }
@@ -184,7 +203,7 @@ const HF = (() => {
       if(job.due<=t)finishMotor(d,job.key,job,job.due);
     }
     for(const s of Object.values(d.sessions)){
-      if(s.verified&&inPromo(s)&&Number.isFinite(cutoff(d.cfg[s.flow]))&&!checkOffer(d,s,t))drop(d,key(s),t,'Campaña vencida');
+      if(s.verified&&inPromo(s)&&Number.isFinite(commercialEnd(d.cfg,s.flow))&&!checkOffer(d,s,t))drop(d,key(s),t,'Campaña vencida');
       if(s.passed&&outcome(d,s,t).rule!==11)s.passed=false;
     }
   }
@@ -268,7 +287,7 @@ const HF = (() => {
         const nextClock=p.time?instant(p.time):now(d,t);
         if(!Number.isFinite(nextClock))throw Error('Revisa la fecha del reloj de Lima.');
         const flowChange=cfg.flow!==d.cfg.flow;
-        const verifyAll=flowChange||['C15','C22','offer','offerMs'].some(k=>cfg[k]!==d.cfg[k]);
+        const verifyAll=flowChange||['C15','C22','C15At','C22At','offer','offerMs'].some(k=>cfg[k]!==d.cfg[k]);
         d.cfg=cfg;d.clock=nextClock;d.base=t;d.running=!!p.running;
         for(let view of Object.values(d.sessions)){
           view.passed=false;
@@ -285,7 +304,7 @@ const HF = (() => {
     const ref=r||d.history.find(x=>x.dni===s.dni&&(!s.product||x.product===s.product&&x.request===s.request));
     const result={dni:s.dni,person:c,create:s.create,clientFail:s.clientFail,product:s.product,flow:s.flow,
       request:s.request,offerFail:s.offerFail,verified:s.verified,passed:s.passed,decision:outcome(d,s,t),r,
-      changed:diff(c,ref?.data),reference:ref?.data,checked:s.checked,until:inPromo(s)?cutoff(d.cfg[s.flow]):null,
+      changed:diff(c,ref?.data),reference:ref?.data,checked:s.checked,until:inPromo(s)?commercialEnd(d.cfg,s.flow):null,
       clientBusy:!!s.clientTask,offerBusy:!!s.offerTask,motorBusy:!!d.active[k],attempt:d.active[k]?.id,
       errors,feedback,conflict,time:now(d,t),running:d.running,cfg:d.cfg,
       recent:d.history.filter(x=>d.results[x.key]?.id===x.id).map(({data,...x})=>({...x,name:d.people[x.dni].name,invalid:d.people[x.dni].version!==x.version})),

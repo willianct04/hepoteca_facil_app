@@ -1,6 +1,6 @@
 # HipotecaFácil · Piloto local
 
-Aplicación para el ejercicio de Banco Andino Digital. La versión técnica 0.3.0 implementa las cinco HU refinadas v1.3. Solo admite datos sintéticos. Los servicios y el resultado crediticio son simulados. El recorrido termina al pulsar **Continuar**.
+Aplicación para el ejercicio de Banco Andino Digital. La versión técnica 0.4.0 (piloto v1.4) implementa las cinco HU refinadas v1.3. Solo admite datos sintéticos. Los servicios y el resultado crediticio son simulados. El recorrido termina al pulsar **Continuar**.
 
 ## Inicio rápido
 
@@ -12,7 +12,7 @@ cd hepoteca_facil_app
 npm start
 ```
 
-Para trabajar sin servidor, ejecuta `npm run build` y abre `.tmp/HipotecaFacil-App-v1.3.html` en un navegador moderno con JavaScript. La edición portátil usa almacenamiento del navegador cuando está disponible. Si aparece «Sin persistencia», los datos duran hasta recargar la página.
+Para trabajar sin servidor, ejecuta `npm run build` y abre `.tmp/HipotecaFacil-App-v1.4.html` en un navegador moderno con JavaScript. La edición portátil usa almacenamiento del navegador cuando está disponible. Si aparece «Sin persistencia», los datos duran hasta recargar la página.
 
 Para pruebas con varias pestañas usa el servidor local. Requiere Node.js 22.13 o superior y funciona sin instalar paquetes adicionales.
 
@@ -46,7 +46,7 @@ El reloj empieza detenido el 10/12/2026 a las 10:00 de Lima. El tiempo de espera
 | --- | --- |
 | `npm test` | Ejecuta las pruebas de desarrollo de dominio e integración HTTP con datos aislados. |
 | `npm run check` | Comprueba referencias RF/HU, cuenta criterios sin duplicados y valida la sintaxis del HTML generado. |
-| `npm run build` | Regenera la versión portátil en `.tmp/HipotecaFacil-App-v1.3.html`. |
+| `npm run build` | Regenera la versión portátil en `.tmp/HipotecaFacil-App-v1.4.html`. |
 
 La interfaz está en `public/app.js`, las reglas en `public/domain.js` y el servidor en `server.cjs`. El servidor acepta POST JSON a `/api/<acción>` con `sid` de sesión y `p` de parámetros. Las acciones principales son find, save, select, evaluate, next, check, regular, resume, list y sync. La simulación procesa las respuestas pendientes en la siguiente interacción o sondeo según su tiempo programado.
 

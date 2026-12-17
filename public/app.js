@@ -112,12 +112,12 @@ function sim(){
  <div class="actions">${btn('add','+1 día','',1)}${btn('add','+30 días','',30)}${s.r?btn('end','Ir al vencimiento'):''}</div>
  <label><input type="checkbox" name="running" ${s.running?'checked':''}> Avanzar en tiempo real</label>
  <h3>Servicios simulados</h3><div class="grid services">
- ${Object.entries({client:'Clientes',offer:'Ofertas',motor:'Calificación'}).map(([k,name])=>`<label>${name}<select name="${k}">${option({...k==='motor'?{yes:'Califica',no:'No califica',500:'Error 500'}:{ok:'Disponible',503:'Error 503'},timeout:'Sin respuesta',invalid:'Respuesta incompleta'},c[k])}</select></label><label>Demora (ms)${input(k+'Ms',c[k+'Ms'],'type="number" min="0" max="60000" required')}</label>`).join('')}</div>
+ ${Object.entries({client:'Clientes',offer:'Ofertas',motor:'Calificación'}).map(([k,name])=>`<label>${name}<select name="${k}">${option({...k==='motor'?{yes:'Califica',no:'No califica',500:'Error 500',503:'Error 503',missingReason:'Rechazo sin motivo',missingIssued:'Califica sin emisión',empty:'Cuerpo vacío'}:{ok:'Disponible',503:'Error 503',...k==='offer'?{missingId:'Sin identificador'}:{}},timeout:'Sin respuesta',invalid:'Respuesta incompleta'},c[k])}</select></label><label>Demora (ms)${input(k+'Ms',c[k+'Ms'],'type="number" min="0" max="60000" required')}</label>`).join('')}</div>
  <label><input type="checkbox" name="duplicate" ${c.duplicate?'checked':''}> Duplicar respuesta del motor</label>
  <label>Oferta<select name="flow">${option({auto:'Automática por producto',Regular:'Regular',C15:'Campaña C15',C22:'Campaña C22'},c.flow)}</select></label>
  <p>CH-BT regular · CDH con C15 · PPGH con C22</p>
- <details><summary>Fechas de oferta y calificación</summary><p>Usa fecha de calendario para el último día comercial o fecha y hora ISO con zona para un instante exacto.</p>
- ${Object.entries({C15:'Fin comercial C15',C22:'Fin comercial C22',expiry:'Fin crediticio de campaña (ISO)',issued:'Emisión (vacío usa el reloj)',regularEnd:'Fin regular adicional (opcional)'}).map(([k,v])=>'<label>'+v+input(k,c[k])+'</label>').join('')}</details>
+ <details><summary>Fechas de oferta y calificación</summary><p>Usa fecha de calendario para el último día comercial o fecha y hora ISO con zona para un instante exacto. El cierre exacto prevalece sobre el día comercial.</p>
+ ${Object.entries({C15:'Fin comercial C15',C15At:'Cierre exacto C15 (ISO con zona, opcional)',C22:'Fin comercial C22',C22At:'Cierre exacto C22 (ISO con zona, opcional)',expiry:'Fin crediticio de campaña (ISO)',issued:'Emisión (vacío usa el reloj)',regularEnd:'Fin regular adicional (opcional)'}).map(([k,v])=>'<label>'+v+input(k,c[k]??'')+'</label>').join('')}</details>
  <div class="actions"><button class="primary">Aplicar cambios</button>${btn('log','Ver bitácora')}</div>${btn('reset','Restablecer entorno y borrar pruebas','link error')}</form>`;
  if(!panel.open)panel.showModal();
 }
@@ -190,6 +190,8 @@ document.addEventListener('click',e=>{
  render(true);
 });
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)send('sync')});
+window.addEventListener('pageshow',e=>{if(e.persisted)send('sync')});
 window.addEventListener('focus',()=>send('sync'));
 async function poll(){
  send('sync');await queue;

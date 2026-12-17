@@ -1,5 +1,23 @@
 {
- "name":"hepoteca_facil_app","private":true,"version":"0.3.0",
- "engines":{"node":">=22.13.0"},
- "scripts":{"start":"node server.cjs","build":"node scripts/build.cjs","check":"node scripts/trace.cjs","test":"node scripts/run.cjs"}
+  "name": "hepoteca_facil_app",
+  "private": true,
+  "version": "0.4.0",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server.cjs",
+    "build": "node scripts/build.cjs",
+    "check": "node scripts/trace.cjs",
+    "test": "node scripts/run.cjs",
+    "test:web": "playwright test tests/e2e",
+    "test:api": "playwright test tests/api",
+    "typecheck": "tsc --noEmit",
+    "test:91": "playwright test -g TC-091"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0",
+    "typescript": "5.9.3",
+    "@types/node": "22.14.1"
+  }
 }
